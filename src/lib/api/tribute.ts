@@ -2,6 +2,7 @@ import { SortDirection, TributeSortField } from "@/types/api"
 import { http } from "../utils"
 import * as v from "valibot"
 import { TributeListSchema } from "@/constants/tribute"
+import { getAccessToken } from "../server/auth"
 
 export async function getTributeList({
   token,
@@ -31,14 +32,9 @@ export async function getTributeList({
   }
 }
 
-export async function deleteTribute({
-  token,
-  id
-}: {
-  token: string
-  id: string
-}) {
+export async function deleteTribute({ id }: { id: string }) {
   try {
+    const token = await getAccessToken()
     await http.delete(`admin/content/tribute/${id}`, {
       headers: {
         "Authorization": `Bearer ${token}`

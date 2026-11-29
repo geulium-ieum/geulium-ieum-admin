@@ -10,15 +10,12 @@ import {
   MessageIcon,
   UsersIcon,
 } from "@/components/icons";
-import { mockActiveMemorials } from "@/lib/mock/dashboard";
-import { mockMemorials } from "@/lib/mock/memorials";
 import { dashboardService } from "@/lib/service/dashboard";
 import { getAccessToken } from "@/lib/server/auth";
 import { userService } from "@/lib/service/user";
 import { memorialService } from "@/lib/service/memorial";
 
 export default async function DashboardPage(props: PageProps<"/dashboard">) {
-  const searchParams = await props.searchParams
   const token = await getAccessToken()
 
   const stats = await dashboardService.get.stats({ token: token ?? "" })
@@ -52,36 +49,36 @@ export default async function DashboardPage(props: PageProps<"/dashboard">) {
     )
   )
 
-  // const activeMemorialResponse = await dashboardService.get.activeMemorial({
-  //   token: token ?? ""
-  // })
-  // const activeMemorials = await Promise.all(
-  //   activeMemorialResponse.map(
-  //     async (activeMemorial) => {
-  //       const memorialResponse = await memorialService.get.memorial({
-  //         token: token ?? "",
-  //         id: activeMemorial.id
-  //       })
-  //       return {
-  //         id: activeMemorial.id,
-  //         label: memorialResponse.deceasedName,
-  //         sublabel: memorialResponse.biography,
-  //         count: activeMemorial.count
-  //       }
-  //     }
-  //   )
-  // )
+  const activeMemorialResponse = await dashboardService.get.activeMemorial({
+    token: token ?? ""
+  })
+  const activeMemorials = await Promise.all(
+    activeMemorialResponse.map(
+      async (activeMemorial) => {
+        const memorialResponse = await memorialService.get.memorial({
+          token: token ?? "",
+          id: activeMemorial.id
+        })
+        return {
+          id: activeMemorial.id,
+          label: memorialResponse.deceasedName,
+          sublabel: memorialResponse.biography,
+          count: activeMemorial.count
+        }
+      }
+    )
+  )
 
   // TODO: 500 에러 처리되면 실제 데이터로 적용
-  const activeMemorials = mockActiveMemorials.map((item) => {
-    const memorial = mockMemorials.find((m) => m.id === item.id);
-    return {
-      id: item.id.toString(),
-      label: memorial?.deceasedName ?? `추모관 #${item.id}`,
-      sublabel: memorial?.location || undefined,
-      count: item.count,
-    };
-  });
+  // const activeMemorials = mockActiveMemorials.map((item) => {
+  //   const memorial = mockMemorials.find((m) => m.id === item.id);
+  //   return {
+  //     id: item.id.toString(),
+  //     label: memorial?.deceasedName ?? `추모관 #${item.id}`,
+  //     sublabel: memorial?.location || undefined,
+  //     count: item.count,
+  //   };
+  // });
 
   return (
     <div className="space-y-6">

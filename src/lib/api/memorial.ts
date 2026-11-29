@@ -51,11 +51,7 @@ export async function getMemorialDetail({
   }
 }
 
-export async function patchMemorialApprove({
-  id
-}: {
-  id: string
-}) {
+export async function patchMemorialApprove({ id }: { id: string }) {
   try {
     const token = await getAccessToken();
     await http.patch(`admin/memorial/${id}/approve`, {
@@ -68,11 +64,7 @@ export async function patchMemorialApprove({
   }
 }
 
-export async function patchMemorialReject({
-  id
-}: {
-  id: string
-}) {
+export async function patchMemorialReject({ id }: { id: string }) {
   try {
     const token = await getAccessToken();
     await http.patch(`admin/memorial/${id}/reject`, {

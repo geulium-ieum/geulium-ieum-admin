@@ -21,17 +21,8 @@ class TributeService {
     }
   }
   public delete = {
-    tribute: async ({
-      token,
-      id
-    }: {
-      token: string
-      id: string
-    }) => {
-      return await deleteTribute({
-        token,
-        id
-      })
+    tribute: async ({ id }: { id: string }) => {
+      return await deleteTribute({ id })
     }
   }
 }

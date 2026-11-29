@@ -7,6 +7,7 @@ import { TributeSortField } from "@/types/api";
 import { getAccessToken } from "@/lib/server/auth";
 import { tributeService } from "@/lib/service/tribute";
 import { SortableTh } from "@/components/ui/SortableTh";
+import Delete from "./_organisms/Delete";
 
 const SORTABLE_FIELDS: TributeSortField[] = ["content", "memorialId", "userId", "isPublic", "createdAt"];
 
@@ -48,7 +49,7 @@ export default async function TributesPage(props: PageProps<"/content/tributes">
         <EmptyState title="추모글이 없습니다" />
       ) : (
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[720px] text-left text-sm">
+          <table className="w-full min-w-180 text-left text-sm">
             <thead>
               <tr className="text-xs text-muted-foreground">
                 <SortableTh field="content" {...sortProps}>내용</SortableTh>
@@ -85,9 +86,7 @@ export default async function TributesPage(props: PageProps<"/content/tributes">
                   </td>
                   <td className="px-5 py-3">
                     <div className="flex justify-end">
-                      <Button size="sm" variant="destructive">
-                        삭제
-                      </Button>
+                      <Delete tribute={tribute} />
                     </div>
                   </td>
                 </tr>

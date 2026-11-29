@@ -159,7 +159,7 @@ export interface MemorialResponse {
 }
 
 export interface MemorialWithStatsResponse {
-  memorialid: string;
+  memorialId: string;
   deceasedName: string;
   birthDate: string;
   deathDate: string;
@@ -179,8 +179,8 @@ export interface RejectRequest {
 
 export interface TributeResponse {
   id: string;
-  memorialid: string;
-  userid: string;
+  memorialId: string;
+  userId: string;
   content: string;
   isPublic: boolean;
   createdAt: string;
@@ -189,8 +189,8 @@ export interface TributeResponse {
 
 export interface GuestbookResponse {
   id: string;
-  memorialid: string;
-  userid: string;
+  memorialId: string;
+  userId: string;
   authorName: string;
   content: string;
   isApproved: boolean;
@@ -253,8 +253,8 @@ export interface AdminAuditLogResponse {
   createdAt: string;
   action: AuditAction;
   targetType: string;
-  targetid: string;
-  userid: string;
+  targetId: string;
+  userId: string;
   ipAddress: string;
   userAgent: string;
   details: Record<string, string>;
