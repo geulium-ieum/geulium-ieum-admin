@@ -47,11 +47,3 @@ export const UserListSchema = v.object({
         totalPages: v.number()
     })
 })
-
-export const TokenSchema = v.object({
-    tokenType: v.string(),
-    accessToken: v.string(),
-    accessTokenExpiresIn: v.number(),
-    refreshToken: v.string(),
-    refreshTokenExpiresIn: v.number(),
-})

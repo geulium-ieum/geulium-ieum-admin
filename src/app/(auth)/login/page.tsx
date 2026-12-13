@@ -90,10 +90,6 @@ export default function LoginPage() {
       </form>
 
       <div className="mt-5 flex items-center justify-center gap-3 text-sm text-muted-foreground">
-        <Link href="/find-id" className="hover:text-foreground">
-          아이디 찾기
-        </Link>
-        <span className="text-border">·</span>
         <Link href="/password-reset" className="hover:text-foreground">
           비밀번호 재설정
         </Link>

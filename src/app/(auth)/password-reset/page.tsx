@@ -1,10 +1,31 @@
+"use client"
+
 import Link from "next/link";
 import { ArrowLeftIcon } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { Field, FieldLabel } from "@/components/ui/Field";
 import { Input } from "@/components/ui/input";
+import { useState } from "react";
+import { authService } from "@/lib/service/auth";
+import { useRouter } from "next/navigation";
 
 export default function PasswordResetRequestPage() {
+  const [email, setEmail] = useState<string>("")
+
+  const router = useRouter()
+
+  const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    try {
+      await authService.post.passwordResetRequest({ email })
+      window.localStorage.setItem("email", email)
+      alert("이메일이 발송되었습니다.")
+      router.replace("/password-reset/verify")
+    } catch (error) {
+      console.error(error)
+    }
+  }
+
   return (
     <div className="rounded-2xl border border-border bg-surface p-6 shadow-sm">
       <div className="mb-6 space-y-1">
@@ -14,7 +35,7 @@ export default function PasswordResetRequestPage() {
         </p>
       </div>
 
-      <form className="space-y-4">
+      <form className="space-y-4" onSubmit={handleSubmit}>
         <Field>
           <FieldLabel htmlFor="email">이메일</FieldLabel>
           <Input
@@ -23,6 +44,8 @@ export default function PasswordResetRequestPage() {
             type="email"
             autoComplete="email"
             placeholder="admin@geulium-ieum.com"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
           />
         </Field>
 

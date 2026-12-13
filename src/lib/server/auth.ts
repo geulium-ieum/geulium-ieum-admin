@@ -3,10 +3,10 @@
 import { LoginRequest, TokenResponse } from "@/types/api";
 import { cookies } from "next/headers";
 import { redirect, RedirectType } from "next/navigation";
-import { userService } from "../service/user";
+import { authService } from "../service/auth";
 
 export async function login({ email, password }: LoginRequest) {
-  const data = await userService.post.login({ email, password });
+  const data = await authService.post.login({ email, password });
   await setToken(data);
   redirect("/");
 };
@@ -50,7 +50,7 @@ export async function deleteToken() {
     const cookieStore = await cookies();
     const refreshToken = cookieStore.get('refreshToken')?.value;
     if (refreshToken) {
-      await userService.post.logout({ refreshToken })
+      await authService.post.logout({ refreshToken })
     }
     cookieStore.delete('accessToken');
     cookieStore.delete('refreshToken');

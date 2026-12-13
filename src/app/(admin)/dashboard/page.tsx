@@ -69,17 +69,6 @@ export default async function DashboardPage(props: PageProps<"/dashboard">) {
     )
   )
 
-  // TODO: 500 에러 처리되면 실제 데이터로 적용
-  // const activeMemorials = mockActiveMemorials.map((item) => {
-  //   const memorial = mockMemorials.find((m) => m.id === item.id);
-  //   return {
-  //     id: item.id.toString(),
-  //     label: memorial?.deceasedName ?? `추모관 #${item.id}`,
-  //     sublabel: memorial?.location || undefined,
-  //     count: item.count,
-  //   };
-  // });
-
   return (
     <div className="space-y-6">
       <PageHeader

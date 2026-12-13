@@ -1,17 +1,17 @@
 import { getAccessToken } from '@/lib/server/auth';
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
-import { userService } from './lib/service/user';
 
 export async function proxy(request: NextRequest) {
   const url = request.nextUrl.clone();
   const token = await getAccessToken();
   const isLoginPage = url.pathname === "/login";
+  const isPasswordResetPage = url.pathname.includes("/password-reset");
   if (token && isLoginPage) {
     url.pathname = "/";
     return NextResponse.redirect(url);
   }
-  if (!token && !isLoginPage) {
+  if (!token && !isLoginPage && !isPasswordResetPage) {
     url.pathname = "/login";
     return NextResponse.redirect(url);
   }

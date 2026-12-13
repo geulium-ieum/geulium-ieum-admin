@@ -1,5 +1,4 @@
 import { LoginRequest, SortDirection, UserRole, UserSortField } from "@/types/api";
-import { postLogin, postLogout, postRefreshToken } from "../api/auth";
 import { getUser, getUserList, patchActivateUser, patchRole, patchDeactivateUser, deleteUser } from "../api/user";
 
 class UserService {
@@ -30,17 +29,6 @@ class UserService {
       return await getUser({ token, id })
     }
   }
-  public post = {
-    login: async ({ email, password }: LoginRequest) => {
-      return await postLogin({ email, password });
-    },
-    refreshToken: async ({ refreshToken }: { refreshToken: string }) => {
-      return await postRefreshToken({ refreshToken });
-    },
-    logout: async ({ refreshToken }: { refreshToken: string }) => {
-      return await postLogout({ refreshToken });
-    }
-  }
   public patch = {
     activate: async ({ id }: { id: string }) => {
       return await patchActivateUser({ id });
@@ -63,6 +51,6 @@ class UserService {
       return await deleteUser({ id })
     }
   }
-}
+};
 
 export const userService = new UserService();
